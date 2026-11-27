@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
+import json
 import os
 import subprocess
 import time
 
 BLOCKS = "▁▂▃▄▅▆▇█"
+COLORS = ("#67e8f9", "#6ea8fe", "#a855f7", "#c084fc", "#d946ef", "#ff5c8a", "#ffb86c", "#7cffb2")
 CONFIG = os.path.expanduser("~/.config/cava/config")
+
+
+def emit(text, tooltip=""):
+    print(json.dumps({"text": text, "tooltip": tooltip}), flush=True)
 
 
 def run_cava():
@@ -24,8 +30,11 @@ def run_cava():
             except ValueError:
                 continue
             if levels:
-                bars = "".join(BLOCKS[max(0, min(7, level))] for level in levels[:18])
-                print(bars, flush=True)
+                bars = "".join(
+                    f'<span foreground="{COLORS[max(0, min(7, level))]}">{BLOCKS[max(0, min(7, level))]}</span>'
+                    for level in levels[:18]
+                )
+                emit(bars, "CAVA audio visualizer")
     finally:
         if process.poll() is None:
             process.terminate()
@@ -42,8 +51,8 @@ def main():
             run_cava()
         except (BrokenPipeError, KeyboardInterrupt):
             return
-        except OSError:
-            print("CAVA unavailable", flush=True)
+        except OSError as error:
+            emit("CAVA unavailable", str(error))
         time.sleep(2)
 
 

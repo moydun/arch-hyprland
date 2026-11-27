@@ -18,7 +18,6 @@ hl.monitor({
 
 local terminal    = "kitty"
 local fileManager = "kitty -e yazi"
-local fileManager = "kitty -e yazi"
 
 
 -------------------
@@ -193,7 +192,7 @@ hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("pgrep -x wofi && pkill -x wofi || wofi --show drun --show-icons --width 640 --height 420 --prompt ' '"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("pgrep -x wofi && pkill -x wofi || wofi --show drun --allow-images --width 640 --height 420 --prompt ' '"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("command -v hyprlock >/dev/null 2>&1 && hyprlock"))
 
 -- Screenshots: PRINT saves to ~/Pictures/Screenshots, SUPER+SHIFT+4 to clipboard

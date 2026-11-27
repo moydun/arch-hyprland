@@ -21,6 +21,7 @@ window {
 #scroll { margin: 5px 6px 8px 6px; }
 
 #entry {
+    min-height: 34px;
     padding: 8px 10px;
     border-radius: 8px;
     color: #eee7ff;
@@ -35,4 +36,8 @@ window {
 
 #text:selected { color: #08040f; }
 
-#img { margin-right: 10px; }
+#img {
+    min-width: 24px;
+    min-height: 24px;
+    margin-right: 12px;
+}

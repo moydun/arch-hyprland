@@ -13,7 +13,7 @@
     "modules-right": ["tray", "pulseaudio", "network", "cpu", "memory", "temperature", "battery", "custom/power"],
 
     "custom/launcher": {
-        "format": "󰣇",
+        "format": "󰮯",
         "tooltip": true,
         "tooltip-format": "Launch applications",
         "on-click": "wofi --show drun --show-icons --width 720 --height 500 --prompt 'execute_'"
@@ -21,13 +21,13 @@
 
     "hyprland/workspaces": {
         "format": "{icon}",
-        "format-icons": { "active": "◆", "default": "◇", "urgent": "!" },
+        "format-icons": { "active": "󰊠", "default": "󰊠", "urgent": "󰀨" },
         "on-click": "activate",
         "persistent-workspaces": { "*": 5 }
     },
 
     "hyprland/window": {
-        "format": "  {title}",
+        "format": "󰊠  {title}",
         "max-length": 38,
         "tooltip": false,
         "separate-outputs": true
@@ -50,6 +50,7 @@
     "custom/cava": {
         "exec": "python3 ~/.config/waybar/scripts/cava-bars.py",
         "exec-if": "command -v cava >/dev/null",
+        "return-type": "json",
         "restart-interval": 2,
         "tooltip": false
     },
@@ -57,8 +58,7 @@
     "clock": {
         "format": "󰥔  {:%H:%M}",
         "format-alt": "󰃭  {:%a %d %b}",
-        "tooltip-format": "<tt>{calendar}</tt>",
-        "on-click": "xdg-open https://calendar.google.com || true"
+        "tooltip-format": "<tt>{calendar}</tt>"
     },
 
     "tray": { "icon-size": 16, "spacing": 9, "show-passive-items": true },

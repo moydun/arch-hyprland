@@ -89,7 +89,6 @@ tooltip label { padding: 6px 10px; }
 #mpris:hover { color: @cyan; }
 
 #custom-cava {
-    color: @spectral;
     padding: 0 5px;
     min-width: 126px;
 }
