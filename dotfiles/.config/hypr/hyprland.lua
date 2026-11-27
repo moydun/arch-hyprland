@@ -2,10 +2,10 @@
 ---- MONITORS ----
 ------------------
 
--- 1.0 keeps the whole UI pixel-crisp on a 1080p panel. If text feels too
--- small, try scale = 1.25 before going back to a fractional value.
+-- User-specific monitor names and modes are easy to add here. Auto preserves
+-- a fresh install without assuming that the machine has an eDP-1 panel.
 hl.monitor({
-    output   = "eDP-1",
+    output   = "",
     mode     = "preferred",
     position = "auto",
     scale    = 1.0,
@@ -17,8 +17,8 @@ hl.monitor({
 ---------------------
 
 local terminal    = "kitty"
-local fileManager = "dolphin"
-local menu        = "wofi --show drun --show-icons --width 640 --height 420 --prompt ' '"
+local fileManager = "kitty -e yazi"
+local fileManager = "kitty -e yazi"
 
 
 -------------------
@@ -26,11 +26,11 @@ local menu        = "wofi --show drun --show-icons --width 640 --height 420 --pr
 -------------------
 
 hl.on("hyprland.start", function ()
-  hl.exec_cmd("waybar")
-  hl.exec_cmd("dunst")
-  hl.exec_cmd("awww-daemon")
-  hl.exec_cmd("command -v wl-paste >/dev/null 2>&1 && wl-paste --watch cliphist store")
-  hl.exec_cmd("command -v hypridle >/dev/null 2>&1 && hypridle")
+  hl.exec_cmd("pgrep -x waybar >/dev/null || waybar")
+  hl.exec_cmd("pgrep -x dunst >/dev/null || dunst")
+  hl.exec_cmd("pgrep -x awww-daemon >/dev/null || awww-daemon")
+  hl.exec_cmd("pgrep -x hypridle >/dev/null || hypridle")
+  hl.exec_cmd("pgrep -x wl-paste >/dev/null || wl-paste --watch cliphist store")
   hl.exec_cmd("sleep 1 && waypaper --restore")
 end)
 
@@ -164,10 +164,10 @@ hl.config({
         sensitivity = 0,
 
         touchpad = {
-            natural_scroll       = false,
+            natural_scroll       = true,
             tap_to_click         = true,
             tap_and_drag         = true,
-            disable_while_typing = true,
+            disable_while_typing = false,
             clickfinger_behavior = false,
         },
     },
@@ -189,9 +189,8 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || loginctl terminate-user ''"))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("pgrep -x wofi && pkill -x wofi || wofi --show drun --show-icons --width 640 --height 420 --prompt ' '"))

@@ -1,11 +1,36 @@
 # arch-hyprland
 
-A purple "glass" Hyprland rice for Arch Linux: Hyprland's Lua config
-(`hyprland.lua`, Hyprland ≥ 0.56), floating Waybar islands, Wofi, Kitty,
-Fastfetch, Waypaper + awww, themed dunst, and hyprlock/hypridle.
+A spectral ghost-terminal Hyprland rice inspired by Gengar: deep violet surfaces,
+cyan/cyan status accents, diamond workspaces, glitch-like contrast and a real
+audio visualizer. The character is inspiration rather than a literal theme.
 
-Everything needed to rebuild it on a fresh Arch install lives in this repo:
-configs, wallpaper, package lists, a theme helper and an installer.
+## What's inside
+
+- Media widget combining MPRIS metadata with CAVA audio bars
+- Waybar with Nerd Font status and media controls
+- Wofi launcher and wlogout power menu
+- Kitty, Dunst, Waypaper and Awww
+- Hyprlock and Hypridle
+- Yazi terminal file manager
+
+## Media controls
+
+The center Waybar modules show MPRIS track metadata and a separate CAVA audio
+visualizer.
+
+- Left click: play/pause
+- Right click: next track
+- Scroll: previous/next track
+
+Install the media stack with:
+
+```bash
+./install.sh --packages --theme
+```
+
+## File manager fallback
+
+`SUPER + Y` opens Yazi inside Kitty.
 
 ## Palette
 
@@ -20,50 +45,44 @@ configs, wallpaper, package lists, a theme helper and an installer.
 | phosphor green (accents only) | `#7cffb2` |
 | warning pink | `#ff5c8a` |
 
-Rounded 12px corners, soft shadows, blurred glass surfaces, 6/14 gaps and a
-floating bar split into three islands. The old CRT scanline shader is kept in
-the repo but disabled — see [Notes](#notes).
+Rounded 12–16px corners, soft shadows, blurred glass surfaces, 6/14 gaps and a
+floating Waybar split into three islands. The old CRT scanline shader is kept in
+the repo but disabled.
 
 ## What's inside
 
 | Tracked path | Installs to | What it is |
 | --- | --- | --- |
-| `dotfiles/.bashrc` | `~/.bashrc` | purple prompt, `ls` alias, fastfetch, `~/.bashrc.local` hook |
+| `dotfiles/.bashrc` | `~/.bashrc` | purple prompt, useful aliases, fastfetch, `~/.bashrc.local` hook |
 | `dotfiles/.config/hypr/` | `~/.config/hypr/` | `hyprland.lua`, `hyprlock.conf`, `hypridle.conf`, `shaders/crt.frag` |
-| `dotfiles/.config/waybar/` | `~/.config/waybar/` | `config.jsonc`, `style.css` |
-| `dotfiles/.config/wofi/` | `~/.config/wofi/` | `style.css` |
-| `dotfiles/.config/kitty/` | `~/.config/kitty/` | `kitty.conf` |
-| `dotfiles/.config/fastfetch/` | `~/.config/fastfetch/` | `config.jsonc`, `logo.txt` |
-| `dotfiles/.config/waypaper/` | `~/.config/waypaper/` | `config.ini`, `style.css`, `keybindings.ini` |
-| `dotfiles/.config/dunst/` | `~/.config/dunst/` | themed `dunstrc` |
-| `wallpapers/desktop-background.jpg` | `~/Pictures/wallpapers/` | the wallpaper (1920×1080) |
+| `dotfiles/.config/waybar/` | `~/.config/waybar/` | status islands with Nerd Font icons |
+| `dotfiles/.config/wofi/` | `~/.config/wofi/` | polished glass launcher style |
+| `dotfiles/.config/wlogout/` | `~/.config/wlogout/` | lock, logout, suspend, hibernate, shutdown and reboot menu |
+| `dotfiles/.config/kitty/` | `~/.config/kitty/` | Kitty glass terminal theme |
+| `dotfiles/.config/fastfetch/` | `~/.config/fastfetch/` | system information layout |
+| `dotfiles/.config/waypaper/` | `~/.config/waypaper/` | wallpaper browser, theme and keybindings |
+| `dotfiles/.config/dunst/` | `~/.config/dunst/` | themed notifications |
+| `wallpapers/desktop-background.jpg` | `~/Pictures/wallpapers/` | original 2560×1440 abstract wallpaper |
 | `scripts/apply-theme.sh` | — | applies GTK / icon / cursor / Qt theme |
 | `packages/` | — | `official.txt` (pacman) + `aur.txt` (yay/paru) |
-| `install.sh` | — | installer |
+| `install.sh` | — | safe installer |
 
 ## Requirements
 
 - Arch Linux, Wayland session.
 - **Hyprland ≥ 0.56** — this rice uses the Lua config API (`hl.*`), not
   `hyprland.conf`.
-- `JetBrainsMono Nerd Font` for the UI, `Terminess Nerd Font Mono` if you want
-  the retro terminal look.
+- `JetBrainsMono Nerd Font` for the UI, `Terminess Nerd Font Mono` for the
+  optional retro terminal look.
 - An AUR helper (`yay` or `paru`) for `waypaper`, `wlogout` and the themes.
 - PipeWire + WirePlumber (volume keys use `wpctl`).
 
-## Install on a fresh machine
+## Install
 
 ```bash
-git clone git@github.com:moydun/arch-hyprland.git ~/arch-hyprland
-cd ~/arch-hyprland
+git clone <your-repository-url> ~/arch-rice
+cd ~/arch-rice
 ./install.sh --packages --theme
-```
-
-Then log out and back in (or start Hyprland). If it is already running:
-
-```bash
-hyprctl reload
-pkill -SIGUSR2 waybar
 ```
 
 ### Installer options
@@ -72,19 +91,14 @@ pkill -SIGUSR2 waybar
 | --- | --- |
 | `-l`, `--link` | symlink configs into `$HOME` (default) |
 | `-c`, `--copy` | copy configs instead of symlinking |
-| `-p`, `--packages` | install `packages/official.txt` and `packages/aur.txt` |
-| `--theme` | apply GTK/icons/cursor/Qt theme (`scripts/apply-theme.sh`) |
+| `-p`, `--packages` | install official and AUR package lists |
+| `--theme` | apply GTK/icons/cursor/Qt theme |
 | `-n`, `--dry-run` | show what would happen, change nothing |
 | `-t DIR`, `--target DIR` | install into `DIR` instead of `$HOME` |
 | `-h`, `--help` | usage |
 
-Notes:
-
-- Only the app directories listed above are touched — never all of `~/.config`.
-- Existing files are moved to `~/.dotfiles-backup-<timestamp>/`, never deleted.
-- Default symlink mode keeps the repo as the source of truth. `--copy` gives a
-  standalone setup.
-- Re-running the installer is safe: its own symlinks are replaced in place.
+Existing files are moved to `~/.dotfiles-backup-<timestamp>/`, never deleted.
+Re-running the installer replaces its own symlinks safely.
 
 ## Keybindings
 
@@ -92,57 +106,50 @@ Notes:
 
 | Binding | Action |
 | --- | --- |
-| `SUPER + Q` | kitty |
+| `SUPER + Q` | Kitty |
 | `SUPER + C` | close window |
-| `SUPER + M` | exit Hyprland (`hyprshutdown` if present, else `loginctl`) |
-| `SUPER + E` | dolphin |
-| `SUPER + R` | wofi launcher |
-| `SUPER + D` | toggle wofi |
-| `SUPER + L` | lock (`hyprlock`) |
+| `SUPER + M` | exit Hyprland |
+| `SUPER + Y` | Yazi file manager |
+| `SUPER + D` | toggle Wofi |
+| `SUPER + L` | lock |
 | `SUPER + V` | toggle floating |
 | `SUPER + P` | pseudo-tile |
-| `SUPER + J` | toggle split (dwindle) |
-| `SUPER + S` | scratchpad (`special:magic`) |
+| `SUPER + J` | toggle split |
+| `SUPER + S` | scratchpad |
 | `SUPER + SHIFT + S` | move window to scratchpad |
 | `SUPER + 1…0` | switch workspace |
 | `SUPER + SHIFT + 1…0` | move window to workspace |
 | `SUPER + arrows` | move focus |
 | `SUPER + LMB / RMB` | drag / resize window |
 | `SUPER + scroll` | previous / next workspace |
-| `PRINT` | screenshot to `~/Pictures/Screenshots/` |
+| `PRINT` | screenshot |
 | `SUPER + SHIFT + 4` | region screenshot to clipboard |
-| `SUPER + SHIFT + V` | clipboard history (cliphist + wofi) |
-| `F9` / `F10` | brightness down / up |
-| `XF86*` | volume, mute, mic mute, brightness, playerctl |
+| `SUPER + SHIFT + V` | clipboard history |
+| `F9` / `F10` | brightness |
+| `XF86*` | volume, mute, brightness and media controls |
 
 Keyboard layout is `us,ru` with `grp:alt_shift_toggle`.
 
+## Idle behavior
+
+Hypridle starts automatically and:
+
+- Locks the session after 5 minutes.
+- Turns displays off after 10 minutes.
+- Re-enables displays when resumed.
+- Locks before suspend and restores the display after resume.
+
 ## How the rice starts
 
-`hyprland.lua` autostarts `waybar`, `dunst`, `awww-daemon`, the cliphist
-watcher, `hypridle`, then `sleep 1 && waypaper --restore`, which re-applies the
-wallpaper stored in `waypaper/config.ini`.
+Hyprland starts Waybar, Dunst, Awww, Hypridle, the cliphist watcher and Waypaper
+without starting duplicate processes. Waypaper restores the selected wallpaper.
 
 ## Notes
 
-- The display runs at **scale 1.0** for pixel-crisp UI. If text feels too
-  small, edit the `hl.monitor` block to `1.25` (or `1.33`) — everything else
-  scales with it.
-- The wallpaper is the original art upscaled to 1920×1080. If you find a true
-  high-res source, drop it in `wallpapers/desktop-background.jpg`.
-- The CRT scanline shader is disabled. To bring it back, add to `decoration`:
-  `screen_shader = os.getenv("HOME") .. "/.config/hypr/shaders/crt.frag"`.
-- Waypaper persists the current wallpaper back into `config.ini`. In symlink
-  mode that shows up as a git change — use `--copy` if that bothers you.
-- The GTK/Qt theme is applied by `scripts/apply-theme.sh`, which auto-detects
-  the installed Catppuccin / Papirus / Bibata variants.
-- Dunst uses the themed `dunstrc` (rounded, purple frame, JetBrainsMono).
-- `hyprlock` blurs the wallpaper; `hypridle` locks after 5 min and turns the
-  panel off after 10.
-
-## Secrets
-
-Nothing sensitive is tracked and nothing sensitive should ever be added:
-SSH keys, the n8n API env file, browser profiles, pgAdmin data and shell
-history stay out of the repo. Machine-specific shell config belongs in
-`~/.bashrc.local`, which `.bashrc` sources if present and which git ignores.
+- Monitor selection is automatic; add a named monitor block for custom profiles.
+- The CRT scanline shader is disabled. Enable it only as a deliberate visual
+  aesthetic, rather than as the default.
+- Waypaper can persist its selected wallpaper back to the config in symlink mode.
+- The GTK/Qt theme script auto-detects installed Catppuccin, Papirus and Bibata
+  variants.
+- Machine-specific shell config belongs in `~/.bashrc.local`.

@@ -6,6 +6,10 @@ hyprland
 waybar
 wofi
 kitty
+cava
+yazi
+pavucontrol
+wl-clipboard
 fastfetch
 dunst
 awww                 # wallpaper daemon (successor of swww, provides awww-daemon)

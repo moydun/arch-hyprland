@@ -1,9 +1,11 @@
-@define-color bg      #0b0612;
-@define-color bg-alt  #170d24;
-@define-color fg      #e0d0ff;
+@define-color bg      #08040f;
+@define-color bg-alt  #13091f;
+@define-color fg      #eee7ff;
+@define-color ghost   #bca7d9;
 @define-color accent  #a855f7;
-@define-color accent2 #c084fc;
-@define-color dim     #6b3fa0;
+@define-color spectral #c084fc;
+@define-color cyan    #67e8f9;
+@define-color violet  #d946ef;
 @define-color green   #7cffb2;
 @define-color pink    #ff5c8a;
 
@@ -25,115 +27,107 @@ window#waybar {
 .modules-left,
 .modules-center,
 .modules-right {
-    background: alpha(@bg, 0.72);
-    border: 1px solid alpha(@accent, 0.30);
-    border-radius: 14px;
-    padding: 0 10px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    background: alpha(@bg, 0.88);
+    border: 1px solid alpha(@spectral, 0.46);
+    border-radius: 12px;
+    padding: 0 9px;
+    box-shadow: 0 5px 18px rgba(42, 12, 74, 0.50);
 }
+
+.modules-center { padding: 0 12px; }
 
 tooltip {
     background: @bg-alt;
-    border: 1px solid alpha(@accent, 0.45);
-    border-radius: 10px;
+    border: 1px solid alpha(@cyan, 0.45);
+    border-radius: 9px;
     color: @fg;
 }
 
-tooltip label {
-    padding: 6px 10px;
-}
+tooltip label { padding: 6px 10px; }
 
 #custom-launcher {
-    color: @accent2;
-    font-size: 16px;
-    padding: 0 10px 0 2px;
+    color: @violet;
+    font-size: 17px;
+    padding: 0 9px 0 2px;
 }
 
-#custom-launcher:hover {
-    color: @green;
-}
+#custom-launcher:hover { color: @cyan; }
 
 #workspaces button {
-    color: @dim;
+    color: alpha(@ghost, 0.52);
     background: transparent;
-    padding: 0 8px;
-    margin: 6px 2px;
-    border-radius: 8px;
-    min-width: 20px;
+    padding: 0 7px;
+    margin: 7px 2px;
+    border-radius: 7px;
+    min-width: 18px;
 }
 
 #workspaces button:hover {
     color: @fg;
-    background: alpha(@accent, 0.18);
+    background: alpha(@accent, 0.20);
 }
 
 #workspaces button.active {
     color: @bg;
-    background: @accent;
-    min-width: 30px;
+    background: @spectral;
+    min-width: 26px;
+    box-shadow: 0 0 12px alpha(@spectral, 0.38);
 }
 
-#workspaces button.urgent {
-    color: @bg;
-    background: @pink;
-}
+#workspaces button.urgent { color: @bg; background: @pink; }
 
 #window {
-    color: alpha(@fg, 0.70);
+    color: alpha(@ghost, 0.82);
     padding: 0 8px;
-    font-weight: normal;
+}
+
+#mpris {
+    color: @fg;
+    padding: 0 8px;
+}
+
+#mpris:hover { color: @cyan; }
+
+#custom-cava {
+    color: @spectral;
+    padding: 0 5px;
+    min-width: 126px;
 }
 
 #clock {
-    color: @fg;
+    color: @spectral;
     font-weight: bold;
-    padding: 0 6px;
+    padding: 0 8px;
 }
 
-#tray {
-    padding: 0 6px;
-}
-
-#tray > .passive {
-    -gtk-icon-effect: dim;
-}
-
-#tray > .needs-attention {
-    -gtk-icon-effect: highlight;
-}
+#tray { padding: 0 6px; }
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
 
 #pulseaudio,
 #network,
 #cpu,
 #memory,
+#temperature,
 #battery {
-    padding: 0 8px;
-    color: alpha(@fg, 0.88);
+    padding: 0 7px;
+    color: alpha(@fg, 0.92);
     min-width: 30px;
 }
 
-#pulseaudio.muted {
-    color: @pink;
-}
+#pulseaudio.muted,
+#network.disconnected,
+#battery.warning,
+#battery.critical,
+#temperature.critical { color: @pink; }
 
-#battery.warning {
-    color: @pink;
-}
-
-#battery.critical {
-    color: @pink;
-}
-
-#battery.charging {
-    color: @green;
-}
+#battery.charging,
+#battery.plugged { color: @green; }
 
 #custom-power {
     color: @pink;
-    font-size: 14px;
+    font-size: 15px;
     padding: 0 8px 0 10px;
 }
 
-#custom-power:hover {
-    color: @accent2;
-}
+#custom-power:hover { color: @cyan; }

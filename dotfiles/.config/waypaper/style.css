@@ -1,24 +1,24 @@
 /* waypaper — matches the rice palette */
 
 window {
-    background-color: #0b0612;
+    background-color: rgba(11, 6, 18, 0.94);
     color: #e0d0ff;
 }
 
 entry {
     background-color: #170d24;
     color: #e0d0ff;
-    border: 1px solid #a855f7;
-    border-radius: 0;
-    padding: 6px;
+    border: 1px solid rgba(168, 85, 247, 0.55);
+    border-radius: 10px;
+    padding: 8px 10px;
 }
 
 button {
     background-color: #170d24;
     color: #e0d0ff;
-    border: 1px solid #6b3fa0;
-    border-radius: 0;
-    padding: 4px 8px;
+    border: 1px solid rgba(107, 63, 160, 0.70);
+    border-radius: 10px;
+    padding: 6px 10px;
 }
 
 button:hover {
@@ -27,5 +27,5 @@ button:hover {
 }
 
 .highlighted-button {
-    border: 1px solid #7cffb2;
+    border: 2px solid #7cffb2;
 }

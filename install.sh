@@ -147,8 +147,8 @@ install_packages() {
   }
 
   local -a official=() aur=()
-  mapfile -t official < <(grep -vE '^[[:space:]]*(#|$)' "$REPO_DIR/packages/official.txt")
-  mapfile -t aur < <(grep -vE '^[[:space:]]*(#|$)' "$REPO_DIR/packages/aur.txt")
+  mapfile -t official < <(sed -E 's/[[:space:]]*#.*$//' "$REPO_DIR/packages/official.txt" | grep -vE '^[[:space:]]*$')
+  mapfile -t aur < <(sed -E 's/[[:space:]]*#.*$//' "$REPO_DIR/packages/aur.txt" | grep -vE '^[[:space:]]*$')
 
   if (( ${#official[@]} )); then
     info ""
@@ -222,8 +222,13 @@ main() {
     elif [[ -x "$REPO_DIR/scripts/apply-theme.sh" ]]; then
       "$REPO_DIR/scripts/apply-theme.sh"
     else
-      info "  scripts/apply-theme.sh not found or not executable"
+      info "scripts/apply-theme.sh not found or not executable"
     fi
+  fi
+
+  if (( ! DRY_RUN )) && command -v hyprctl >/dev/null 2>&1 && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
+    hyprctl reload >/dev/null 2>&1 || true
+    pkill -SIGUSR2 waybar 2>/dev/null || true
   fi
 
   info ""

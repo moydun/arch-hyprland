@@ -1,44 +1,38 @@
 window {
-    background-color: rgba(11, 6, 18, 0.86);
-    border: 1px solid rgba(168, 85, 247, 0.35);
-    border-radius: 16px;
+    background-color: rgba(8, 4, 15, 0.94);
+    border: 1px solid rgba(192, 132, 252, 0.58);
+    border-radius: 14px;
     font-family: "JetBrainsMono Nerd Font";
     font-size: 13px;
-    color: #e0d0ff;
+    color: #eee7ff;
 }
 
-#outer-box {
-    padding: 8px;
-}
+#outer-box { padding: 12px; }
 
 #input {
-    background-color: #170d24;
-    color: #e0d0ff;
-    border: 1px solid rgba(168, 85, 247, 0.45);
-    border-radius: 10px;
-    padding: 8px 12px;
+    background-color: #13091f;
+    color: #eee7ff;
+    border: 1px solid rgba(192, 132, 252, 0.64);
+    border-radius: 9px;
+    padding: 10px 12px;
     margin: 6px;
 }
 
-#scroll {
-    margin: 4px 6px 8px 6px;
-}
+#scroll { margin: 5px 6px 8px 6px; }
 
 #entry {
-    padding: 6px 10px;
+    padding: 8px 10px;
     border-radius: 8px;
-    color: #e0d0ff;
+    color: #eee7ff;
 }
+
+#entry:hover { background-color: rgba(168, 85, 247, 0.16); }
 
 #entry:selected {
-    background-color: #a855f7;
-    color: #0b0612;
+    background-color: #c084fc;
+    color: #08040f;
 }
 
-#text:selected {
-    color: #0b0612;
-}
+#text:selected { color: #08040f; }
 
-#img {
-    margin-right: 8px;
-}
+#img { margin-right: 10px; }
