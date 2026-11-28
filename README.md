@@ -7,6 +7,7 @@ audio visualizer. The character is inspiration rather than a literal theme.
 ## What's inside
 
 - Media widget combining MPRIS metadata with CAVA audio bars
+- Per-workspace app icons and a drop-down Kitty terminal (`SUPER + grave`)
 - Waybar with Nerd Font status and media controls
 - Wofi launcher and wlogout power menu
 - Kitty, Dunst, Waypaper and Awww
@@ -22,13 +23,16 @@ visualizer.
 - Right click: next track
 - Scroll: previous/next track
 
+Click a workspace app icon to focus that window. `SUPER + grave` toggles the
+drop-down Kitty terminal.
+
 Install the media stack with:
 
 ```bash
 ./install.sh --packages --theme
 ```
 
-## File manager fallback
+## File manager
 
 `SUPER + Y` opens Yazi inside Kitty.
 

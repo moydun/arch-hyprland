@@ -186,6 +186,7 @@ hl.gesture({
 local mainMod = "SUPER"
 
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + grave", hl.dsp.exec_cmd("python3 ~/.config/hypr/scripts/toggle-quake.py"))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || loginctl terminate-user ''"))
 hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd(fileManager))
@@ -277,6 +278,15 @@ hl.window_rule({
     float = true,
 })
 
+hl.window_rule({
+    name  = "quake-terminal",
+    match = { class = "^quake-terminal$" },
+
+    workspace = "special:quake",
+    float     = true,
+    size      = "100% 45%",
+    move      = "0 42",
+})
 
 ---------------------------
 ---- LAYER RULES -------

@@ -16,12 +16,21 @@
         "format": "󰮯",
         "tooltip": true,
         "tooltip-format": "Launch applications",
-        "on-click": "wofi --show drun --show-icons --width 720 --height 500 --prompt 'execute_'"
+        "on-click": "wofi --show drun --allow-images --width 720 --height 500 --prompt 'execute_'"
     },
 
     "hyprland/workspaces": {
         "format": "{icon}",
         "format-icons": { "active": "󰊠", "default": "󰊠", "urgent": "󰀨" },
+        "workspace-taskbar": {
+            "enable": true,
+            "update-active-window": true,
+            "active-window-position": "last",
+            "icon-size": 16,
+            "max-icons": 3,
+            "unique-icons": true,
+            "icon-theme": ["Papirus-Dark", "Papirus", "hicolor"]
+        },
         "on-click": "activate",
         "persistent-workspaces": { "*": 5 }
     },
